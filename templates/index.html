@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>MecaApp</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+     <div class="container">
+        <img src="{{ url_for('static', filename='fotos/logo.png') }}" class="logo">
+        <h1 class="slogan">Gestión inteligente para tu taller</h1>
+
+    <a href="/registro">Registrar vehículo</a><br><br>
+    <a href="/cliente">Consultar estado (Cliente)</a><br><br>
+    <a href="/taller">Panel del taller</a>
+  </div>
+</body>
+</html> 

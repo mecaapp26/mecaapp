@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar Vehículo - MecaApp</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .box {
+            background: #1e1e1e;
+            padding: 25px;
+            border-radius: 10px;
+            width: 400px;
+            box-shadow: 0 0 10px rgba(0,255,255,0.3);
+        }
+        input, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border-radius: 5px;
+            border: none;
+            font-size: 14px;
+        }
+        button {
+            background: #00aaff;
+            color: white;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+        a {
+            color: #00ff88;
+            text-decoration: none;
+            display: block;
+            margin-top: 12px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Registrar Vehículo</h2>
+
+    <form action="/registro" method="post">
+        <input type="text" name="nombre" placeholder="Nombre del cliente" required>
+        <input type="text" name="telefono" placeholder="Teléfono" required>
+        <input type="text" name="placa" placeholder="Número de placa" required>
+        <input type="text" name="cedula" placeholder="Cédula (sin guiones)" required>
+        <textarea name="problema" placeholder="Descripción del problema" required></textarea>
+        <button type="submit">Enviar</button>
+    </form>
+
+    <a href="/">⬅ Volver al inicio</a>
+</div>
+
+</body>
+</html>

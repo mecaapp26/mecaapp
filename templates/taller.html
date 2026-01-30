@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel del Taller - MecaApp</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: #fff;
+            padding: 20px;
+        }
+        .card {
+            background: #1e1e1e;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+        }
+        .estado {
+            color: #00ff88;
+            font-weight: bold;
+        }
+        a button {
+            margin: 3px;
+            padding: 6px 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Panel del Taller</h1>
+<a href="/">⬅ Volver al inicio</a>
+
+{% for s in solicitudes %}
+<div class="card">
+    <p><b>Cliente:</b> {{ s[1] }}</p>
+    <p><b>Teléfono:</b> {{ s[2] }}</p>
+    <p><b>Placa:</b> {{ s[3] }}</p>
+    <p><b>Cédula:</b> {{ s[4] }}</p>
+    <p><b>Problema:</b> {{ s[5] }}</p>
+    <p><b>Estado actual:</b> <span class="estado">{{ s[6] }}</span></p>
+
+    <p>Cambiar estado:</p>
+    <a href="/estado/{{ s[0] }}/Recibido"><button>Recibido</button></a>
+    <a href="/estado/{{ s[0] }}/En revisión"><button>En revisión</button></a>
+    <a href="/estado/{{ s[0] }}/Reparando"><button>Reparando</button></a>
+    <a href="/estado/{{ s[0] }}/Listo"><button>Listo</button></a>
+    <a href="/estado/{{ s[0] }}/Entregado"><button>Entregado</button></a>
+</div>
+{% endfor %}
+
+</body>
+</html>
