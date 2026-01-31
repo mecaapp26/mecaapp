@@ -61,3 +61,19 @@ def actualizar_estado(id_solicitud, nuevo_estado):
     """, (nuevo_estado, id_solicitud))
     con.commit()
     con.close()
+   
+   def crear_tabla_talleres():
+    con = conectar()
+    cur = con.cursor()
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS talleres (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            nombre TEXT NOT NULL,
+            slug TEXT UNIQUE NOT NULL,
+            email TEXT,
+            password TEXT
+        )
+    """)
+    con.commit()
+    con.close()
+    crear_tabla_talleres()
